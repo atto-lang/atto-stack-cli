@@ -1,29 +1,29 @@
-# Oreslang Stack CLI
+# AttoLang Stack CLI (legacy Oreslang implementation)
 
-> **AI agent instructions (organization-wide):** Before working on code, issues, or pull requests, read and follow the [organization `AGENTS.md`](https://github.com/ores-truffle-oreslang/.github/blob/main/AGENTS.md), including its **merge-first stealth-development policy**. Honor any repository-local `AGENTS.md`, explicit holds, and GitHub-enforced rules.
+> **AI agent instructions (organization-wide):** Before working on code, issues, or pull requests, read and follow the [organization `AGENTS.md`](https://github.com/atto-lang/.github/blob/main/AGENTS.md), including its **merge-first stealth-development policy**. Honor any repository-local `AGENTS.md`, explicit holds, and GitHub-enforced rules.
 
 ## AttoLang migration and current language specification (2026-11-18)
 
-**AttoLang** (formerly **Oreslang**) is the public language identity. This is the legacy `ores-truffle-oreslang/oreslang-stack-cli` checkout. A one-to-one AttoLang successor has not been verified; [atto-cli](https://github.com/atto-lang/atto-cli) is a related tool but is **not presumed to be an identical replacement**. A matching name or related tool does not establish transferred Git history, migrated issues/PRs, or backend parity.
+**AttoLang** (formerly **Oreslang**) is the public language identity. This is [atto-lang/atto-stack-cli](https://github.com/atto-lang/atto-stack-cli), retaining implementation provenance from `ores-truffle-oreslang/oreslang-stack-cli` (historical Oreslang naming). The current developer and compiler CLI names are `atto` and `attoc`; the legacy stack wrapper is not an interchangeable implementation of either. A one-to-one AttoLang successor has not been verified; [atto-cli](https://github.com/atto-lang/atto-cli) is a related tool but is **not presumed to be an identical replacement**. A matching name or related tool does not establish transferred Git history, migrated issues/PRs, or backend parity.
 
 **[atto-spec](https://github.com/atto-lang/atto-spec)** is canonical for normative syntax, ownership, actors and effects; [atto-platform-conformance](https://github.com/atto-lang/atto-platform-conformance) owns portable positive/negative guest tests and [atto-common-source](https://github.com/atto-lang/atto-common-source) owns portable `.atto` libraries. Current proposals include `snake_case`, `borrow!`/`take!`/`copy!`/`copy!!`/`share!`, [implicit argument borrowing](https://github.com/atto-lang/atto-spec/blob/main/language/implicit-argument-borrow-v1.md), [file/module constants with permitted one-time `os.read_env`](https://github.com/atto-lang/atto-spec/blob/main/language/file-module-const-v1.md), and [`<<<`/`>>>`/`ashr` bitwise shifts distinct from `<<`/`>>` streams](https://github.com/atto-lang/atto-spec/blob/main/language/bitwise-and-stream-operators-v1.md). Design documents are not guest-runtime execution proof.
 
 Keep legacy `.ores`, command, package and ABI names until independently verified migration. No Python scripts, test tools or CI helpers in new AttoLang work; Rust support tools are preferred. Require exact SHA/tree, toolchain and executed positive/negative guest tests for language parity claims; host-only/zero-step CI is **not executed** guest evidence.
 
-## Project identity: Oreslang Stack is not ORES Stack
+## Project identity: AttoLang Stack (historically Oreslang Stack) is not ORES Stack
 
-**Oreslang Stack** and **ORES Stack** are **separate projects with different CLIs and release tracks**. This repository provides the **Oreslang-native `oreslang-stack` CLI**, not the Rust `ores-stack` CLI.
+**AttoLang Stack (historically Oreslang Stack)** and **ORES Stack** are **separate projects with different CLIs and release tracks**. This repository provides the **Oreslang-native `oreslang-stack` CLI**, not the Rust `ores-stack` CLI.
 
-| | Oreslang Stack (this repository) | ORES Stack (separate project) |
+| | AttoLang Stack (legacy implementation in this repository) | ORES Stack (separate project) |
 | --- | --- | --- |
-| CLI source | [`ores-truffle-oreslang/oreslang-stack-cli`](https://github.com/ores-truffle-oreslang/oreslang-stack-cli) | [`ores-stack/ores-stack-cli`](https://github.com/ores-stack/ores-stack-cli) |
-| Command | `oreslang-stack` | `ores-stack` |
+| CLI source | [atto-lang/atto-stack-cli](https://github.com/atto-lang/atto-stack-cli); [historical Oreslang source](https://github.com/ores-truffle-oreslang/oreslang-stack-cli) | [`ores-stack/ores-stack-cli`](https://github.com/ores-stack/ores-stack-cli) |
+| Command | `oreslang-stack` (legacy executable; canonical stack replacement not certified) | `ores-stack` |
 | Implementation | Oreslang `src/main.ores`, POSIX bootstrap, and Oreslang Java/Graal compiler/runtime | Rust/Cargo tooling and ORES Stack contracts |
 | Focus | Oreslang API/web scaffolding, route discovery, native-source generation, checks and source packaging | ORES Stack module/admission workflows, lambda adapter generation, provider-bound WASM materialization and deployment tooling |
 
 Do **not** substitute the other CLI, its config/manifest, binary, tests, or deployment claims. In particular, Oreslang Stack's `deploy` currently fails closed; an ORES Stack deployment feature does not make an Oreslang Stack deployment supported.
 
-**CI mirror rule:** An exact copy of private Oreslang source placed temporarily in an `ores-stack` repository (or another funded test organization) is **only a CI fixture**. Use only an explicitly authorized **private** destination with controlled access. The test repo's `GITHUB_TOKEN` cannot implicitly check out the private source across organizations: copy the source Git tree into the test repo through an authorized GitHub client, then let Actions check out **its own local mirror** with read-only permissions. Require the source commit and mirrored subtree Git tree SHAs to match, plus allocated runner steps and **executed, passing checks** on that exact tree. Do not expose source through public branches/artifacts/logs, and remove the temporary mirror after retaining evidence. Source ownership, review, and releases remain in `ores-truffle-oreslang`.
+**CI mirror rule:** An exact copy of private Oreslang source placed temporarily in an `ores-stack` repository (or another funded test organization) is **only a CI fixture**. Use only an explicitly authorized **private** destination with controlled access. The test repo's `GITHUB_TOKEN` cannot implicitly check out the private source across organizations: copy the source Git tree into the test repo through an authorized GitHub client, then let Actions check out **its own local mirror** with read-only permissions. Require the source commit and mirrored subtree Git tree SHAs to match, plus allocated runner steps and **executed, passing checks** on that exact tree. Do not expose source through public branches/artifacts/logs, and remove the temporary mirror after retaining evidence. Historical source ownership, review, and release references point to `ores-truffle-oreslang`; current work in this checkout belongs to `atto-lang`. A mirror does not transfer ownership.
 
 **The CLI implementation is Oreslang source.** The command dispatcher,
 recursive file-route discovery, role validation, route JSON inventory, and
@@ -36,7 +36,9 @@ launching the installed Oreslang Java/Graal compiler/runtime,
 and packaging the checked application sources. It does not discover routes
 or generate source adapters.
 
-## Commands
+## Commands (legacy executable compatibility)
+
+These examples intentionally exercise `oreslang-stack`, not the current `atto` or `attoc` commands. Do not rename these commands or their fixture paths until executable compatibility is verified.
 
 ```bash
 oreslang-stack init --root /path/to/new-api-repo --role api
@@ -64,7 +66,7 @@ oreslang-stack deploy --root examples/hello-api --target oreslang-stack
 | `build` | Generation, compiler checks, a source distribution containing a runnable `bin/oreslang-stack-run` (requires installed Oreslang); **not a compiled native/JVM/WASM executable** |
 | `deploy` | Explicit **hard failure** until a backend-specific certified deploy adapter exists |
 
-## Multi-repository bootstrap
+## Multi-repository bootstrap (legacy stack compatibility)
 
 Use the exact same CLI for fresh repositories of roles `api`, `admin-api`, `web` and `admin-web`. For example, once the required GitHub repositories are cloned and the Java/Graal Oreslang runtime and `flags2env` are installed:
 
@@ -85,7 +87,7 @@ All filesystem writes are scoped to the selected repository. Project initializat
 
 `infra` and `lambdas` have a separate fail-closed candidate profile. `init` creates source-only examples and explicit `deployable = false` manifests. `check` typechecks their sources but **does not** run cloud deployments or create AWS Lambda bootstraps; `routes`, `generate`, `dev`, `build`, and `deploy` are denied for these two roles. See [the infra/Lambda admission guide](docs/INFRA_LAMBDAS.md) for actual provider and runtime requirements.
 
-## Source layout
+## Source layout (legacy `.ores` stack format; new AttoLang source uses `.atto`)
 
 For API/web repositories, `oreslang-stack.toml` declares one of
 `api`, `admin-api`, `web` or `admin-web`. The additional `infra` and
@@ -122,7 +124,7 @@ physical parent path before execution. Neither this check nor the native
 generator provides race-free isolation from a malicious process changing files
 concurrently.
 
-## Dependencies
+## Dependencies (legacy runtime and formatter compatibility, not modern AttoLang installation guidance)
 
 - A Java/Graal Oreslang executable available as `oreslang` (or
   `ORESLANG_BIN=/path/to/executable`).
@@ -165,7 +167,7 @@ isolation/admission policies and a live deployment receipt. Oreslang LLVM is
 still experimental and is not usable as the CLI runtime. Do not claim deployment certification until executed Java/Graal integration tests, the installed stdlib/runtime dependency, and backend-specific deployment receipts have been verified.
 
 
-## Build profiles
+## Build profiles (legacy stack compatibility)
 
 `oreslang-stack build` accepts `--release`, `--strict-aot`, or `--hard-rt`
 as mutually exclusive build-profile selectors. `--freestanding` is orthogonal.
@@ -189,9 +191,11 @@ The historical predecessor was `ores-truffle-oreslang/oreslang-stack-cli`. The p
 
 The stack CLI and pinned client integration contracts belong here; the managed production deployment, billing and identity control plane does not. [atto-lang](https://github.com/atto-lang) maintains language, portable libraries and tooling; [atto-co](https://github.com/atto-co) separately governs commercial deployment, tenancy, identity and billing. Further original-ID transfers or commercial carve-outs require separate owner authorization and independent security review. This document authorizes no transfer or private-source mirror.
 
-Before an authorized transfer, coordinate in [migration issue #26](https://github.com/ores-truffle-oreslang/.github/issues/26) and review the authorized runbook. Record source and target administrators, numeric repository ID, exact SHA/tree, history, visibility, access and rulesets, PRs/issues, releases, packages, consumers, CI/runners, secrets, deploy keys, apps, webhooks, Pages and rollback ownership. Verify unchanged ID/history/tree and restored controls after transfer, then execute exact-head tests before changing consumers. Zero-step jobs are NOT_EXECUTED; host-only and source-free checks do not certify compiled guest execution or production capabilities.
+Before an authorized transfer, coordinate in [historical Oreslang migration issue #26](https://github.com/ores-truffle-oreslang/.github/issues/26) and review the authorized runbook. Record source and target administrators, numeric repository ID, exact SHA/tree, history, visibility, access and rulesets, PRs/issues, releases, packages, consumers, CI/runners, secrets, deploy keys, apps, webhooks, Pages and rollback ownership. Verify unchanged ID/history/tree and restored controls after transfer, then execute exact-head tests before changing consumers. Zero-step jobs are NOT_EXECUTED; host-only and source-free checks do not certify compiled guest execution or production capabilities.
 
-## Compiler and formatter together
+## Compiler and formatter together (legacy integration contract)
+
+Current AttoLang tooling uses `atto`, `attoc` and `atto-format`; the commands below retain the historical binaries `oreslang` and `oresfmt` solely for this integration contract.
 
 `oreslang-stack check` is **always a real compiler validation**: it invokes
 Java/GraalVM `oreslang check` for syntax, linked imports and other admitted
