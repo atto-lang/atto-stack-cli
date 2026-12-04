@@ -21,18 +21,27 @@ fn validate(
 
     require(
         &mut errors,
-        readme.starts_with("# Oreslang Stack CLI\n"),
+        readme.starts_with("# AttoLang Stack CLI (legacy Oreslang implementation)\n"),
         "correct project heading",
     );
     require(
         &mut errors,
-        readme.contains("## Project identity: Oreslang Stack is not ORES Stack"),
+        readme.contains(
+            "## Project identity: AttoLang Stack (historically Oreslang Stack) is not ORES Stack",
+        ),
         "explicit project distinction",
     );
     require(
         &mut errors,
         readme.contains("https://github.com/ores-truffle-oreslang/oreslang-stack-cli"),
-        "canonical Oreslang CLI URL",
+        "historical Oreslang CLI provenance URL",
+    );
+    require(
+        &mut errors,
+        readme.contains("https://github.com/atto-lang/atto-stack-cli")
+            && readme.contains("`atto` and `attoc`")
+            && readme.contains("legacy executable; canonical stack replacement not certified"),
+        "canonical AttoLang names and explicit legacy executable status",
     );
     require(
         &mut errors,
@@ -134,7 +143,7 @@ fn main() {
         process::exit(1);
     }
 
-    println!("Oreslang Stack identity documentation contract passed (static only)");
+    println!("AttoLang Stack identity documentation contract passed (static only)");
 }
 
 #[cfg(test)]
@@ -143,8 +152,11 @@ mod tests {
 
     fn valid_readme() -> String {
         let mut text = String::from(
-            "# Oreslang Stack CLI\n\n\
-             ## Project identity: Oreslang Stack is not ORES Stack\n\
+            "# AttoLang Stack CLI (legacy Oreslang implementation)\n\n\
+             ## Project identity: AttoLang Stack (historically Oreslang Stack) is not ORES Stack\n\
+             https://github.com/atto-lang/atto-stack-cli\n\
+             `atto` and `attoc`\n\
+             legacy executable; canonical stack replacement not certified\n\
              https://github.com/ores-truffle-oreslang/oreslang-stack-cli\n\
              https://github.com/ores-stack/ores-stack-cli\n\
              `oreslang-stack` and `ores-stack`\n\
@@ -217,5 +229,31 @@ mod tests {
             false,
         );
         assert!(errors.iter().any(|error| error.contains("command-table")));
+    }
+
+    #[test]
+    fn old_heading_and_unverified_replacement_are_rejected() {
+        let readme = valid_readme()
+            .replace(
+                "# AttoLang Stack CLI (legacy Oreslang implementation)",
+                "# Oreslang Stack CLI",
+            )
+            .replace(
+                "legacy executable; canonical stack replacement not certified",
+                "canonical executable",
+            );
+        let errors = validate(
+            &readme,
+            "ORESLANG_BIN=x",
+            "oreslang-stack-cli",
+            true,
+            true,
+            false,
+            false,
+        );
+        assert!(errors.iter().any(|e| e.contains("correct project heading")));
+        assert!(errors
+            .iter()
+            .any(|e| e.contains("explicit legacy executable status")));
     }
 }
